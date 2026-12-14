@@ -1,0 +1,15 @@
+{
+  "name": "qa-agent-ssd-framework",
+  "version": "1.0.0",
+  "description": "Structured QA Automation & Traceability Framework based on SSD Methodology — Spec Validator, QMetry/Jira CSV Exporter & HTML Traceability Reporter",
+  "scripts": {
+    "test": "playwright test",
+    "generate:report": "node src/cli.js",
+    "report": "playwright show-report"
+  },
+  "author": "Joel Pino",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.50.0"
+  }
+}
