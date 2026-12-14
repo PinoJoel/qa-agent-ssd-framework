@@ -1,0 +1,85 @@
+{
+  "module": "Credit & Loan Processing",
+  "version": "1.0.0",
+  "methodology": "SSD (Structured Spec-Driven QA)",
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "title": "Customer Identity & Login Validation",
+      "risk": "High"
+    },
+    {
+      "id": "REQ-002",
+      "title": "Loan Eligibility & Down Payment Calculation",
+      "risk": "Critical"
+    },
+    {
+      "id": "REQ-003",
+      "title": "Fund Transfer Integrity & Balance Reconciliation",
+      "risk": "Critical"
+    }
+  ],
+  "testCases": [
+    {
+      "id": "TC-001",
+      "requirementId": "REQ-001",
+      "title": "Reject authentication with invalid credentials",
+      "type": "Negative",
+      "priority": "High",
+      "automated": true,
+      "preconditions": "User is on the login screen",
+      "steps": [
+        "Enter unregistered username",
+        "Enter invalid password",
+        "Click Log In"
+      ],
+      "expectedResult": "System blocks access and displays an authentication error message"
+    },
+    {
+      "id": "TC-002",
+      "requirementId": "REQ-002",
+      "title": "Approve loan when down payment meets minimum threshold",
+      "type": "Functional",
+      "priority": "Critical",
+      "automated": true,
+      "preconditions": "Authenticated customer with active funding account",
+      "steps": [
+        "Navigate to Request Loan",
+        "Enter loan amount 100 and down payment 20",
+        "Submit application"
+      ],
+      "expectedResult": "Loan application is processed and status is returned"
+    },
+    {
+      "id": "TC-003",
+      "requirementId": "REQ-002",
+      "title": "Reject loan when down payment exceeds available balance",
+      "type": "Boundary",
+      "priority": "High",
+      "automated": true,
+      "preconditions": "Authenticated customer with limited balance",
+      "steps": [
+        "Navigate to Request Loan",
+        "Enter down payment higher than account balance",
+        "Submit application"
+      ],
+      "expectedResult": "Loan status is Denied with insufficient funds reason"
+    },
+    {
+      "id": "TC-004",
+      "requirementId": "REQ-003",
+      "title": "Transfer funds between own accounts and verify confirmation",
+      "type": "E2E",
+      "priority": "Critical",
+      "automated": true,
+      "preconditions": "Customer has at least two active accounts",
+      "steps": [
+        "Navigate to Transfer Funds",
+        "Enter transfer amount 50",
+        "Select source and destination accounts",
+        "Confirm transfer"
+      ],
+      "expectedResult": "Transfer Complete confirmation is shown and balances are updated"
+    }
+  ]
+}
